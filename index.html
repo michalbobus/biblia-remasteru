@@ -23,7 +23,7 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <li>Umelá inteligencia v remasteri robila len filmy, a aj tie majú rozlíšenie iba okolo 720×396. Naše filmy majú 640×400 už v pôvodnej hre.</li>
 <li>Terén, budovy, ponuky a plynulý pohyb už máme na veľmi dobrej úrovni. Najslabšie sú <b>vozidlá</b> a <b>pechota</b>.</li>
 <li>Najväčší posun za rozumnú prácu prinesú nové 3D modely vozidiel: je ich len 42 a hra ich môže otáčať sama, takže netreba kresliť tisíce snímok.</li>
-<li>Najbližší hotový úžitok sú filmy: postup je vyskúšaný, celá hra zaberie počítaču jednu noc.</li></ul></div>
+<li>Filmy sa od 25. decembra vyrábajú vo veľkosti 2560×1600. Potom ich ešte treba naučiť hru prehrávať.</li></ul></div>
 
 <p>Zelené rámčeky sú <b>návrhy od Claude</b>, nie schválené rozhodnutia. Pri údajoch, ktoré som nemohol overiť, je to napísané.</p>
 <nav><b>Obsah</b><ol><li><a href="#ako">Ako remaster funguje</a></li><li><a href="#grafika">Ako vznikla jeho grafika</a></li><li><a href="#filmy-r">Ako vznikli jeho filmy</a></li><li><a href="#dnes">Kde je dnes Tiberian Sun</a></li><li><a href="#poucenia">Čo sme sa naučili</a></li><li><a href="#moznosti">Aké máme možnosti</a></li><li><a href="#gemini">Prekresľovanie v Gemini</a></li><li><a href="#modely">3D modely po vzore Lemon Sky</a></li><li><a href="#cgi">Filmy: čistenie a zväčšenie</a></li><li><a href="#prava">Čo dovoľuje EA</a></li><li><a href="#plan">Plán vývoja</a></li><li><a href="#rozhodnut">O čom treba rozhodnúť</a></li><li><a href="#kde">Kde čo nájdete</a></li><li><a href="#zdroje">Zdroje</a></li></ol></nav>
@@ -72,10 +72,10 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <tr><td data-s="Časť">Terén šarvátok</td><td data-s="Stav">Doplnených 403 náhradných kresieb, ktoré hra strieda. 39 máp pre viac hráčov je zväčšených vcelku ako v kampani.</td><td data-s="Čo ešte chýba">Náhodné mapy sa skladajú z dlaždíc, na hranách vidno drobné schody.</td></tr>
 <tr><td data-s="Časť">Budovy</td><td data-s="Stav">Dobré.</td><td data-s="Čo ešte chýba">Hladký obrys je pripravený v editore, v hre je zatiaľ len skúška.</td></tr>
 <tr><td data-s="Časť">Výbuchy a oheň</td><td data-s="Stav">Opravené 25. 12.: aj šesť priesvitných vrstiev na sebe.</td><td data-s="Čo ešte chýba">Ojedinelé hranaté bodky v malých plameňoch.</td></tr>
-<tr><td data-s="Časť">Vozidlá</td><td data-s="Stav"><b>Slabé.</b> Kreslíme ich z pôvodného priestorového modelu, ale ten je hrubý.</td><td data-s="Čo ešte chýba">Ostrosť, kontrast a materiál.</td></tr>
+<tr><td data-s="Časť">Vozidlá</td><td data-s="Stav"><b>Slabé, okrem prvého.</b> Tick Tank má nový podrobný model. Ostatné kreslíme z pôvodných, hrubých.</td><td data-s="Čo ešte chýba">Nové modely pre zvyšných 41 strojov.</td></tr>
 <tr><td data-s="Časť">Pechota</td><td data-s="Stav"><b>Slabá.</b> Postava má v origináli len niekoľko bodov.</td><td data-s="Čo ešte chýba">Skutočný detail. Žiadne zväčšenie ho nevymyslí spoľahlivo.</td></tr>
 <tr><td data-s="Časť">Ponuky, písma, ikony</td><td data-s="Stav">V 4×, po slovensky.</td><td data-s="Čo ešte chýba">Obrazovka výsledkov, výber misie treba overiť v hre.</td></tr>
-<tr><td data-s="Časť">Filmy</td><td data-s="Stav">Pôvodné. Postup zväčšenia je vyskúšaný.</td><td data-s="Čo ešte chýba">Výroba a prehrávanie v hre.</td></tr>
+<tr><td data-s="Časť">Filmy</td><td data-s="Stav">V hre pôvodné. Nové sa od 25. 12. vyrábajú.</td><td data-s="Čo ešte chýba">Prehrávanie nových filmov v hre.</td></tr>
 <tr><td data-s="Časť">Plynulosť</td><td data-s="Stav">59,7 až 59,9 obrazu za sekundu aj v bitke 80 jednotiek.</td><td data-s="Čo ešte chýba">Nič naliehavé.</td></tr></table>
 <figure><a href="img/plamene.jpg"><img src="img/plamene.jpg" alt="Plamene pred a po" loading="lazy"></a><figcaption>Plamene pred opravou a po nej (iný okamih tej istej bitky).</figcaption></figure>
 <figure><a href="img/vozidla.jpg"><img src="img/vozidla.jpg" alt="Vozidlá" loading="lazy"></a><figcaption>Prečo sú vozidlá na rade: vľavo remaster, v strede a vpravo naše jednotky v rovnakom zväčšení.</figcaption></figure>
@@ -99,7 +99,7 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <table><tr><th>Cesta</th><th>Na čo sa hodí</th><th>Výsledok</th><th>Práca</th><th>Riziko</th></tr>
 <tr><td data-s="Cesta"><b>Editor</b> (hotový)</td><td data-s="Na čo sa hodí">Budovy, terén</td><td data-s="Výsledok">Čistejšie, ale verné originálu</td><td data-s="Práca">Malá</td><td data-s="Riziko">Žiadne, dá sa vrátiť</td></tr>
 <tr><td data-s="Cesta"><b>Gemini</b></td><td data-s="Na čo sa hodí">Najviditeľnejšie budovy, ktoré sa málo hýbu</td><td data-s="Výsledok">Nový detail</td><td data-s="Práca">Stredná, ručná kontrola každej</td><td data-s="Riziko">Posunie tvar, animácie prestanú sedieť</td></tr>
-<tr><td data-s="Cesta"><b>3D modely</b></td><td data-s="Na čo sa hodí">Vozidlá a lietadlá, neskôr pechota</td><td data-s="Výsledok">Najlepší, úroveň remasteru</td><td data-s="Práca">Veľká, ale na 42 modelov</td><td data-s="Riziko">Kvalita modelov z AI kolíše</td></tr>
+<tr><td data-s="Cesta"><b>3D modely</b></td><td data-s="Na čo sa hodí">Vozidlá a lietadlá, neskôr pechota</td><td data-s="Výsledok">Najlepší, úroveň remasteru</td><td data-s="Práca">Veľká, ale na 42 modelov</td><td data-s="Riziko">Odhad času je len z jedného stroja</td></tr>
 <tr><td data-s="Cesta"><b>Vlastný model</b> učený na dvojiciach originál a remaster</td><td data-s="Na čo sa hodí">Budovy vo veľkom</td><td data-s="Výsledok">Neistý</td><td data-s="Práca">Veľká</td><td data-s="Riziko">Odborné ladenie, nejasné práva, TS má iný štýl</td></tr>
 <tr><td data-s="Cesta"><b>Video model</b></td><td data-s="Na čo sa hodí">Filmy</td><td data-s="Výsledok">Veľmi dobrý</td><td data-s="Práca">Jedna noc počítača</td><td data-s="Riziko">Malé</td></tr></table>
 <div class="box navrh"><b>Odporúčanie:</b> budovy dokončiť editorom, filmy vyrobiť, vozidlá urobiť v 3D. Gemini použiť na pár budov, ktoré sú na očiach stále, a na podklady pre 3D modely. Vlastný model neskúšať, kým tieto cesty neprinesú všetko, čo môžu.</div>
@@ -125,7 +125,7 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 
 <h2 id="modely">8. 3D modely po vzore Lemon Sky</h2>
 <p>Remaster musel vykresliť takmer 30-tisíc snímok, lebo pôvodné hry mali všetko ploché. Tiberian Sun má <b>vozidlá a lietadlá priestorové</b> už od začiatku. Náš OpenTS vie, ako je každá časť v danej chvíli natočená a naklonená.</p>
-<div class="box navrh"><b>Hlavný nápad:</b> nevykresľovať vopred nič. Vymeniť hrubý model za podrobný a hra ho bude kresliť v rovnakej polohe. Jeden model tak pokryje všetky natočenia, svahy aj otáčanie veže.</div>
+<div class="box navrh"><b>Hlavný nápad, overený na prvom stroji:</b> nevykresľovať vopred nič. Vymeniť hrubý model za podrobný a hra ho bude kresliť v rovnakej polohe. Jeden model tak pokryje všetky natočenia, svahy aj otáčanie veže.</div>
 <table><tr><th>Skupina</th><th>Počet</th><th>Ako</th></tr>
 <tr><td data-s="Skupina">Vozidlá s priestorovým modelom</td><td data-s="Počet">34</td><td data-s="Ako">Nový model priamo v hre</td></tr>
 <tr><td data-s="Skupina">Lietadlá a vznášadlá</td><td data-s="Počet">8</td><td data-s="Ako">Rovnako</td></tr>
@@ -134,24 +134,26 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <tr><td data-s="Skupina">Budovy</td><td data-s="Počet">asi 45 staviteľných</td><td data-s="Ako">Až nakoniec, zväčšené vyzerajú dobre</td></tr></table>
 <p>Počty sú zo súborov s pravidlami hry spolu s Firestormom, budovy len zo základnej hry.</p>
 <h3>Ako vznikne jeden model</h3><ol>
-<li><b>Podklad.</b> Pôvodný priestorový model z hry určí rozmery. Vzhľad doplnia zábery z filmov, kde sú tie isté stroje v oveľa väčšom detaile.</li>
-<li><b>Čistý obrázok.</b> Gemini z podkladov nakreslí stroj na prázdnom pozadí, najlepšie spredu, z boku a zozadu.</li>
-<li><b>Prvý model.</b> Program na prevod obrázka do 3D vyrobí hrubú verziu.</li>
-<li><b>Úprava v Blenderi.</b> Zjednodušiť, zarovnať na pôvodné rozmery, oddeliť vežu a hlaveň, označiť miesta pre farbu hráča.</li>
+<li><b>Podklad.</b> Pôvodný priestorový model z hry určí rozmery, tvar aj miesta pre farbu hráča.</li>
+<li><b>Model.</b> Claude napíše skript, ktorý stroj postaví v Blenderi z hotových dielov, zvlášť trup, vežu a hlaveň.</li>
+<li><b>Zjednodušenie.</b> Skryté plochy sa vyhodia, aby ho hra kreslila rýchlo. Trup prvého stroja má asi 24-tisíc trojuholníkov.</li>
 <li><b>Kontrola v hre</b> proti originálu, pri normálnej veľkosti aj zblízka.</li></ol>
+<p>Prvý stroj trval asi 25 minút, vrátane programovania kreslenia v hre. Ďalšie odhadujeme na 10 minút, zložitejšie môžu trvať dlhšie. Všetkých 41 by teda zabralo asi 7 hodín.</p>
 <h3>Nástroje na prevod obrázka do 3D</h3>
+<p>Pri prvom stroji sme ich nepotrebovali. Ostávajú ako záloha pre zložité tvary.</p>
 <table><tr><th>Nástroj</th><th>Kde pobeží</th><th>Licencia</th><th>Poznámka</th></tr>
-<tr><td data-s="Nástroj"><b>TRELLIS.2</b> (Microsoft)</td><td data-s="Kde pobeží">Na internete; tretia strana uvádza najmenej 16 GB pamäte karty</td><td data-s="Licencia">MIT, voľná</td><td data-s="Poznámka">Prvá voľba. Služby pýtajú podľa zdroja asi 0,02 až 0,45 USD za model.</td></tr>
+<tr><td data-s="Nástroj"><b>TRELLIS.2</b> (Microsoft)</td><td data-s="Kde pobeží">Na internete; tretia strana uvádza najmenej 16 GB pamäte karty</td><td data-s="Licencia">MIT, voľná</td><td data-s="Poznámka">Prvá voľba, keby bolo treba. Služby pýtajú podľa zdroja asi 0,02 až 0,45 USD za model.</td></tr>
 <tr><td data-s="Nástroj"><b>Hunyuan3D 2.1</b> (Tencent)</td><td data-s="Kde pobeží">10 GB na tvar, 21 GB na povrch</td><td data-s="Licencia"><b>Neplatí v EÚ</b></td><td data-s="Poznámka">Nepoužiť.</td></tr>
-<tr><td data-s="Nástroj"><b>Blender</b></td><td data-s="Kde pobeží">Na domácom počítači</td><td data-s="Licencia">Voľný</td><td data-s="Poznámka">Treba nainštalovať. Bez ručnej úpravy sa nezaobídeme.</td></tr></table>
-<p>Karta GTX 1060, na ktorej vyvíjame, má 6 GB, takže samotný prevod musí bežať na internete. Hra s hotovými modelmi pôjde aj na nej, výkon však treba zmerať.</p>
+<tr><td data-s="Nástroj"><b>Blender</b></td><td data-s="Kde pobeží">Na domácom počítači</td><td data-s="Licencia">Voľný</td><td data-s="Poznámka"><b>Používame.</b> Verzia 4.5.18 bez inštalácie.</td></tr></table>
+<p>Karta GTX 1060, na ktorej vyvíjame, má 6 GB, takže prevod obrázka do 3D by musel bežať na internete. Hra s prvým hotovým modelom na nej beží rovnako plynulo ako predtým.</p>
 <h3>Nastavenie kamery pre Blender</h3>
 <p>Vypočítané z rozmerov dlaždice 48×24, v Blenderi zatiaľ neskúšané:</p><ul>
 <li>kamera bez perspektívy (Orthographic), natočenie X = 60°, Z = 45°,</li>
 <li>jedno políčko mapy má v 4× na šírku 192 bodov,</li>
 <li>jeden stupeň výšky terénu je 0,41 strany políčka,</li>
 <li>svetlo a tieň treba zladiť s budovami, ktoré v hre ostanú pôvodné.</li></ul>
-<div class="box navrh"><b>Začať jedným kusom.</b> Navrhujem tank Tick Tank alebo ťažobný stroj: jednoduchý tvar, vidno ich neustále. Ak jeden model v hre nepresvedčí, nestratíme mesiace práce.</div>
+<div class="box"><b>Prvý kus je hotový (25. 12. 2026).</b> Tick Tank je vymodelovaný v Blenderi podľa pôvodného modelu a OpenTS ho kreslí naživo, so svetlom, tieňom aj farbou hráča. Platená služba ani prevod obrázka do 3D neboli potrebné. V bitke 80 jednotiek sa plynulosť nezmenila.</div>
+<figure><a href="img/tick_tank.jpg"><img src="img/tick_tank.jpg" alt="Tick Tank" loading="lazy"></a><figcaption>Nový Tick Tank z rôznych strán. Kreslí ho ten istý kód ako v hre.</figcaption></figure>
 <h3>Rýchla pomoc dovtedy</h3>
 <p>Aj dnešné vozidlá sa dajú zlepšiť. Hladké prechody medzi kockami ich teraz priveľmi rozmazávajú. Miernym doostrením, vyšším kontrastom a tmavším okrajom, aký má remaster, by sa mali lepšie odlíšiť od zeme. Zatiaľ je to neskúšaný návrh.</p>
 
@@ -165,7 +167,7 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <tr><td data-s="Skúšaný postup"><b>Real-ESRGAN, model pre video</b></td><td data-s="Výsledok">Zmizne zrno aj väčšina kociek, tváre ostávajú verné. <b>Vybraný.</b></td><td data-s="Čas na snímku">0,25 až 0,37 s</td></tr>
 <tr><td data-s="Skúšaný postup">Real-ESRGAN, veľký model</td><td data-s="Výsledok">Ostrejší, ale zo svetiel robí jagavé škvrny</td><td data-s="Čas na snímku">5 s, celá hra asi 100 hodín</td></tr>
 <tr><td data-s="Skúšaný postup">Vlastné čistenie zrna vopred</td><td data-s="Výsledok">Vybranému modelu nepomohlo, obraz je mäkší</td><td data-s="Čas na snímku">–</td></tr></table>
-<p>Všetky filmy by trvali približne <b>5 až 7,5 hodiny</b>. V kvalite ukážky by mali okolo 14 GB, pri úspornejšom nastavení odhadujem 6 GB.</p>
+<p>Celý 106-sekundový film trval 7 minút a 47 sekúnd a má 110 MB. Výroba všetkých filmov sa začala 25. 12. o 15:26. Podľa prvej polovice potrvá spolu <b>asi 5 a štvrť hodiny</b> a filmy budú mať asi 6 GB. Každý hotový film sa hneď celý prehrá a skontroluje sa počet snímok.</p>
 <p>Cestou sa ukázalo, že bežný program ffmpeg číta tieto filmy s chybou. Po strihu vynechá novú sadu kociek a v obraze ostanú farebné chyby. Preto máme vlastné čítanie podľa zdrojového kódu hry.</p>
 <h3>Čo ďalej s filmami</h3><ul>
 <li><b>Prehrávanie v hre.</b> Hra by ďalej prehrávala pôvodný film aj so zvukom a naša časť by ku každej snímke ukázala tú istú z nového súboru. Zvuk aj preskakovanie by ostali bez zmeny. Windows si takéto video vie prehrať sám.</li>
@@ -186,9 +188,9 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <p>Poradie je môj návrh. Každý míľnik sa dá používať samostatne a začína malou skúškou.</p>
 <table><tr><th>Míľnik</th><th>Čo pribudne</th><th>Hotové, keď</th><th>Závisí od</th></tr>
 <tr><td data-s="Míľnik"><b>1. Dokončiť dnešok</b></td><td data-s="Čo pribudne">Budovy s hladkým obrysom, terén so zrnom, mapy šarvátok vcelku</td><td data-s="Hotové, keď">Všetko je zapísané a odohrajú sa tri misie bez chyby</td><td data-s="Závisí od">Výberu nastavení v editore</td></tr>
-<tr><td data-s="Míľnik"><b>2. Filmy</b></td><td data-s="Čo pribudne">Všetkých 89 filmov čistých a väčších, prehrávanie v OpenTS</td><td data-s="Hotové, keď">Kampaň prehrá filmy so zvukom a dajú sa preskočiť</td><td data-s="Závisí od">Schválenia ukážky</td></tr>
+<tr><td data-s="Míľnik"><b>2. Filmy</b></td><td data-s="Čo pribudne">Všetkých 89 filmov čistých a väčších, prehrávanie v OpenTS</td><td data-s="Hotové, keď">Kampaň prehrá filmy so zvukom a dajú sa preskočiť</td><td data-s="Závisí od">Ukážka schválená, výroba beží od 25. 12. Prehrávanie v hre treba dorobiť.</td></tr>
 <tr><td data-s="Míľnik"><b>3. Čitateľnejšie vozidlá</b></td><td data-s="Čo pribudne">Ostrejšie dnešné modely s tmavším okrajom</td><td data-s="Hotové, keď">Porovnanie pred a po presvedčí, plynulosť neklesne pod 59 obrazov/s</td><td data-s="Závisí od">–</td></tr>
-<tr><td data-s="Míľnik"><b>4. Prvý 3D stroj</b></td><td data-s="Čo pribudne">Jeden nový model kreslený priamo v hre</td><td data-s="Hotové, keď">Otáča sa, jazdí po svahu, má farbu hráča a tieň</td><td data-s="Závisí od">Blendera, internetovej služby</td></tr>
+<tr><td data-s="Míľnik"><b>4. Prvý 3D stroj</b></td><td data-s="Čo pribudne">Jeden nový model kreslený priamo v hre</td><td data-s="Hotové, keď">Otáča sa, jazdí po svahu, má farbu hráča a tieň</td><td data-s="Závisí od"><b>Hotové 25. 12.</b> Svah treba ešte overiť.</td></tr>
 <tr><td data-s="Míľnik"><b>5. Vzorové budovy</b></td><td data-s="Čo pribudne">Päť budov GDI a päť Nod prekreslených v Gemini</td><td data-s="Hotové, keď">Sedia animácie aj poškodená podoba</td><td data-s="Závisí od">Editora</td></tr>
 <tr><td data-s="Míľnik"><b>6. Všetky vozidlá</b></td><td data-s="Čo pribudne">42 modelov po skupinách: GDI, Nod, civilné, Firestorm</td><td data-s="Hotové, keď">V hre nie je žiadny starý model</td><td data-s="Závisí od">Úspechu míľnika 4</td></tr>
 <tr><td data-s="Míľnik"><b>7. Pechota a kráčajúce stroje</b></td><td data-s="Čo pribudne">Titan, Wolverine, potom vojaci</td><td data-s="Hotové, keď">Chôdza, streľba aj smrť sedia snímku po snímke</td><td data-s="Závisí od">Míľnika 6</td></tr>
@@ -196,9 +198,9 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <h3>Menšie nápady do zásoby</h3><ul><li>hladké lúče svetlometov,</li><li>hladký okraj neprebádanej mapy,</li><li>jemnejšie hrany dlaždíc na náhodných mapách,</li><li>obrazovka výsledkov v 4×.</li></ul>
 
 <h2 id="rozhodnut">12. O čom treba rozhodnúť</h2><ol>
-<li><b>Filmy:</b> je ukážka dosť dobrá? Ak áno, vyrobia sa všetky cez noc.</li>
+<li><b>Filmy:</b> má sa teraz dorobiť ich prehrávanie v hre?</li>
 <li><b>Budovy:</b> vyhovuje obrys 100 a ostrosť 50, alebo má byť zásah miernejší?</li>
-<li><b>Vozidlá:</b> ktorý stroj má byť prvý v 3D a či smieme použiť platenú internetovú službu.</li>
+<li><b>Vozidlá:</b> vyhovuje vzhľad prvého stroja a má sa pokračovať ďalšími?</li>
 <li><b>Štýl:</b> ostať čo najbližšie k originálu, alebo ísť do detailu ako remaster?</li></ol>
 
 <h2 id="kde">13. Kde čo nájdete</h2>
