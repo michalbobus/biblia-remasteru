@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="sk"><head><meta charset="utf-8"><title>Biblia remasteru</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta name="description" content="Ako vznikol Command &amp; Conquer Remastered a čo z toho využiť pre Tiberian Sun."><style>
+:root{color-scheme:light dark;--p:#fbf8f2;--t:#222;--n:#6b4a1c;--l:#d9c7a8;--b:#f3ebdc;--z:#e9f1e4;--s:#666;--o:#7a5314}
+@media(prefers-color-scheme:dark){:root{--p:#17150f;--t:#e6e0d4;--n:#e0b56c;--l:#4b402c;--b:#262117;--z:#1f2a1b;--s:#a89f8d;--o:#e6bd78}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;max-width:880px;margin:0 auto;padding:28px 20px 90px;background:var(--p);color:var(--t);overflow-wrap:break-word}
+h1{color:var(--n);font-size:clamp(30px,7vw,42px);line-height:1.15;margin:.2em 0}h2{color:var(--n);font-size:clamp(23px,5vw,28px);line-height:1.25;margin-top:56px;border-bottom:2px solid var(--l);padding-bottom:6px}
+h2,h3{scroll-margin-top:12px}h3{margin-top:30px}a{color:var(--o)}.pod,figcaption{color:var(--s)}figure{margin:22px 0}figcaption{font-size:15px;margin-top:6px}
+img{max-width:100%;height:auto;display:block;border-radius:6px}.box{background:var(--b);border-left:4px solid #b98a3c;border-radius:0 8px 8px 0;padding:12px 18px;margin:20px 0}.navrh{background:var(--z);border-color:#6d9a4f}
+ul,ol{padding-left:1.3em}li{margin:7px 0}nav{background:var(--b);border-radius:8px;padding:14px 20px}nav ol{columns:2;column-gap:30px}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:16px}td,th{border:1px solid var(--l);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--b)}
+code{font-size:.88em;overflow-wrap:anywhere}footer{margin-top:60px;border-top:1px solid var(--l);color:var(--s);font-size:14px}
+#hore{position:fixed;right:16px;bottom:16px;background:var(--n);color:var(--p);padding:9px 15px;border-radius:22px;text-decoration:none;font-size:15px}
+@media(max-width:640px){nav ol{columns:1}nav a{display:inline-block;padding:4px 0}table,tbody,tr,td{display:block}tr:first-child{display:none}
+tr{border:1px solid var(--l);border-radius:8px;margin:12px 0;overflow:hidden}td{border:0;padding:7px 12px}td:first-child{background:var(--b);font-weight:600}
+td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;color:var(--s)}}
+@media print{#hore{display:none}}
+</style></head><body>
+<h1 id="zaciatok">Biblia remasteru</h1><p class="pod">Command &amp; Conquer: Tiberian Sun a Firestorm · znalostná príručka a plán · 25. december 2026</p>
+
+<div class="box"><b>Celé v piatich vetách</b><ul>
+<li>EA svoje obrázky nezväčšila. Štúdio Lemon Sky vymodelovalo každú vec v 3D a vykreslilo z nej nové snímky v rovnakých polohách, aké mal originál.</li>
+<li>Umelá inteligencia v remasteri robila len filmy, a aj tie majú rozlíšenie iba okolo 720×396. Naše filmy majú 640×400 už v pôvodnej hre.</li>
+<li>Terén, budovy, ponuky a plynulý pohyb už máme na veľmi dobrej úrovni. Najslabšie sú <b>vozidlá</b> a <b>pechota</b>.</li>
+<li>Najväčší posun za rozumnú prácu prinesú nové 3D modely vozidiel: je ich len 42 a hra ich môže otáčať sama, takže netreba kresliť tisíce snímok.</li>
+<li>Najbližší hotový úžitok sú filmy: postup je vyskúšaný, celá hra zaberie počítaču jednu noc.</li></ul></div>
+
+<p>Zelené rámčeky sú <b>návrhy od Claude</b>, nie schválené rozhodnutia. Pri údajoch, ktoré som nemohol overiť, je to napísané.</p>
+<nav><b>Obsah</b><ol><li><a href="#ako">Ako remaster funguje</a></li><li><a href="#grafika">Ako vznikla jeho grafika</a></li><li><a href="#filmy-r">Ako vznikli jeho filmy</a></li><li><a href="#dnes">Kde je dnes Tiberian Sun</a></li><li><a href="#poucenia">Čo sme sa naučili</a></li><li><a href="#moznosti">Aké máme možnosti</a></li><li><a href="#gemini">Prekresľovanie v Gemini</a></li><li><a href="#modely">3D modely po vzore Lemon Sky</a></li><li><a href="#cgi">Filmy: čistenie a zväčšenie</a></li><li><a href="#prava">Čo dovoľuje EA</a></li><li><a href="#plan">Plán vývoja</a></li><li><a href="#rozhodnut">O čom treba rozhodnúť</a></li><li><a href="#kde">Kde čo nájdete</a></li><li><a href="#zdroje">Zdroje</a></li></ol></nav>
+
+<h2 id="ako">1. Ako remaster funguje</h2>
+<p>Pôvodná hra v ňom stále beží. Počíta pravidlá, pohyb a boj, ale sama už nekreslí. Pri každom kroku pošle nový zoznam: ktorý objekt, ktorá snímka, kde stojí, čo je pred čím a akú má farbu. Nový program podľa zoznamu nakreslí obraz grafickou kartou.</p>
+<table><tr><th>Vec</th><th>Ako to robí remaster</th><th>Ako to máme my</th></tr>
+<tr><td data-s="Vec">Prepnutie grafiky</td><td data-s="Ako to robí remaster">Medzerník, okamžite. Klasický obraz sa kreslí po starom.</td><td data-s="Ako to máme my">Ctrl+Shift+H, okamžite.</td></tr>
+<tr><td data-s="Vec">Okraje objektov</td><td data-s="Ako to robí remaster">Hladké, priamo v obrázku.</td><td data-s="Ako to máme my">Hladké, v 4× obrázku aj pri tieňoch.</td></tr>
+<tr><td data-s="Vec">Farba hráča</td><td data-s="Ako to robí remaster">Miesta sú nakreslené nazeleno a karta ich prefarbí.</td><td data-s="Ako to máme my">Samostatná maska. Je presnejšia, nezafarbí omylom iné zelené miesta.</td></tr>
+<tr><td data-s="Vec">Pohyb</td><td data-s="Ako to robí remaster">Tank sa v klasickej hre posunie asi 8,5-krát za sekundu. Remaster ho kreslí v každej zo 60 snímok a dopočíta polohy medzi krokmi.</td><td data-s="Ako to máme my">Rovnako, 60 snímok za sekundu.</td></tr>
+<tr><td data-s="Vec">Terén</td><td data-s="Ako to robí remaster">Dlaždica má 128×128 bodov. Švy zakrýva 3 182 ručne položených záplat na 318 mapách.</td><td data-s="Ako to máme my">Celá mapa zväčšená naraz, takže švy nevznikajú.</td></tr>
+<tr><td data-s="Vec">Svetlo na mape</td><td data-s="Ako to robí remaster">Nenašli sme žiadne.</td><td data-s="Ako to máme my">Svetlá, búrky a noc z pôvodnej hry fungujú aj v 4×.</td></tr></table>
+<p>Podrobný technický rozbor je v súbore <code>POSTUP_REMASTER.md</code>.</p>
+
+<h2 id="grafika">2. Ako vznikla jeho grafika</h2>
+<p>Lemon Sky Studios z Malajzie dostalo originály, vyrobilo nové 3D modely a vykreslilo z nich ploché obrázky. Producent Jim Vessella opisuje 32 natočení pri každom vozidle a osem smerov animácie pri granátnikovi, vždy presne jedna nová snímka za jednu starú. Vedúci zo štúdia opisujú stále rovnaký kruh: upraviť, vykresliť, vložiť do hry, porovnať s originálom, znova upraviť.</p>
+<figure><a href="img/tank_32.jpg"><img src="img/tank_32.jpg" alt="32 natočení tanku" loading="lazy"></a><figcaption>Mamutí tank z dát remasteru: jeden model, 32 natočení, bez veže. Zelená je miesto pre farbu hráča, tieň je súčasťou obrázka.</figcaption></figure>
+<table><tr><th>Koľko snímok má remaster</th><th>Tiberian Dawn</th><th>Red Alert</th></tr>
+<tr><td data-s="Koľko snímok má remaster">Jednotky</td><td data-s="Tiberian Dawn">10 493</td><td data-s="Red Alert">12 679</td></tr><tr><td data-s="Koľko snímok má remaster">Budovy</td><td data-s="Tiberian Dawn">1 288</td><td data-s="Red Alert">1 881</td></tr><tr><td data-s="Koľko snímok má remaster">Efekty</td><td data-s="Tiberian Dawn">1 648</td><td data-s="Red Alert">1 408</td></tr><tr><td data-s="Koľko snímok má remaster"><b>Spolu</b></td><td data-s="Tiberian Dawn"><b>13 429</b></td><td data-s="Red Alert"><b>15 968</b></td></tr></table>
+<p>Čo sme na dátach zmerali:</p><ul>
+<li>Obrázok je presne 5,33× väčší než originál (24 bodov → 128).</li>
+<li>Obrys budov sa s originálom zhoduje na 88 až 98 %. Kresba vnútri je iná, takže to nie je zväčšenina.</li>
+<li>Jas a kontrast ostali podobné. Preto hra pôsobí povedome, hoci je celá prekreslená.</li>
+<li>Vozidlá majú sýte farby, ostré hrany a <b>okraj o 18 až 38 % tmavší</b> než stred. Vďaka tomu sa dajú ľahko rozoznať od zeme.</li></ul>
+<figure><a href="img/remaster_objekty.jpg"><img src="img/remaster_objekty.jpg" alt="Porovnanie objektov" loading="lazy"></a><figcaption>Tiberian Dawn, zľava: originál, naše zväčšenie, zväčšenie s doostrením, remaster.</figcaption></figure>
+<h3>Ponaučenia zo štúdia</h3><ul>
+<li><b>Čitateľnosť má prednosť pred realizmom.</b> „If you make it too realistic, it is hard to observe,“ hovorí Ken Foong z Lemon Sky. Prílišný realizmus sťažuje rozoznať, čo to je.</li>
+<li><b>Každú vec posudzovať v hre</b>, nie v editore. Lemon Sky ju vždy vrátilo do hry a porovnalo.</li>
+<li><b>Zmeny ukazovať hráčom.</b> Podľa spätnej väzby sa upravovali veľkosti aj farby.</li></ul>
+
+<h2 id="filmy-r">3. Ako vznikli jeho filmy</h2>
+<p>Pôvodné pásky EA našla, no boli na nich len zálohy v malom rozlíšení. Väčšina filmov preto vychádza z lepšej verzie pre konzolu PlayStation, zvyšok z verzie 320×200. Zväčšila ich umelá inteligencia, ktorú EA ladila spolu s fanúšikmi. Počet snímok stúpol z 15 na 30 za sekundu a zvlášť sa čistil zvuk.</p>
+<p>Súbory remasteru som otvoril a porovnal s pôvodnými:</p>
+<table><tr><th>Skupina</th><th>Rozlíšenie</th><th>Tiberian Dawn</th><th>Red Alert</th></tr>
+<tr><td data-s="Skupina">Hrané scény a CGI</td><td data-s="Rozlíšenie"><b>704×396 alebo 720×396</b>, 30 obr./s</td><td data-s="Tiberian Dawn">89 filmov, 70 min</td><td data-s="Red Alert">96 filmov, 70 min</td></tr>
+<tr><td data-s="Skupina">Prevažne mapy misií a nové úvody</td><td data-s="Rozlíšenie">1920×1080</td><td data-s="Tiberian Dawn">66 filmov, 26 min</td><td data-s="Red Alert">51 filmov, 18 min</td></tr>
+<tr><td data-s="Skupina">Hlavné úvody (inštalátor)</td><td data-s="Rozlíšenie">3840×2160</td><td data-s="Tiberian Dawn">1 film</td><td data-s="Red Alert">1 film</td></tr></table>
+<figure><a href="img/remaster_filmy.jpg"><img src="img/remaster_filmy.jpg" alt="Filmy remasteru" loading="lazy"></a><figcaption>Remaster odstránil zrno a vyhladil hrany, ale detail nepribudol. Miestami vidno aj zmenu farieb a kocky z kompresie.</figcaption></figure>
+<p>Každá druhá snímka je dopočítaná z dvoch susedných. Pri rýchlom pohybe môže byť mierne rozmazaná.</p>
+<div class="box"><b>Prečo je to pre nás dobrá správa:</b> Tiberian Sun má filmy 640×400. Začíname teda takmer tam, kde remaster skončil, a môžeme sa dostať vyššie.</div>
+
+<h2 id="dnes">4. Kde je dnes Tiberian Sun</h2>
+<table><tr><th>Časť</th><th>Stav</th><th>Čo ešte chýba</th></tr>
+<tr><td data-s="Časť">Terén kampane</td><td data-s="Stav">Výborný. 57 celých máp v 4×.</td><td data-s="Čo ešte chýba">Nové zrno a ostrosť zapísať z editora na všetky mapy.</td></tr>
+<tr><td data-s="Časť">Terén šarvátok</td><td data-s="Stav">Doplnených 403 náhradných kresieb, ktoré hra strieda. 39 máp pre viac hráčov je zväčšených vcelku ako v kampani.</td><td data-s="Čo ešte chýba">Náhodné mapy sa skladajú z dlaždíc, na hranách vidno drobné schody.</td></tr>
+<tr><td data-s="Časť">Budovy</td><td data-s="Stav">Dobré.</td><td data-s="Čo ešte chýba">Hladký obrys je pripravený v editore, v hre je zatiaľ len skúška.</td></tr>
+<tr><td data-s="Časť">Výbuchy a oheň</td><td data-s="Stav">Opravené 25. 12.: aj šesť priesvitných vrstiev na sebe.</td><td data-s="Čo ešte chýba">Ojedinelé hranaté bodky v malých plameňoch.</td></tr>
+<tr><td data-s="Časť">Vozidlá</td><td data-s="Stav"><b>Slabé.</b> Kreslíme ich z pôvodného priestorového modelu, ale ten je hrubý.</td><td data-s="Čo ešte chýba">Ostrosť, kontrast a materiál.</td></tr>
+<tr><td data-s="Časť">Pechota</td><td data-s="Stav"><b>Slabá.</b> Postava má v origináli len niekoľko bodov.</td><td data-s="Čo ešte chýba">Skutočný detail. Žiadne zväčšenie ho nevymyslí spoľahlivo.</td></tr>
+<tr><td data-s="Časť">Ponuky, písma, ikony</td><td data-s="Stav">V 4×, po slovensky.</td><td data-s="Čo ešte chýba">Obrazovka výsledkov, výber misie treba overiť v hre.</td></tr>
+<tr><td data-s="Časť">Filmy</td><td data-s="Stav">Pôvodné. Postup zväčšenia je vyskúšaný.</td><td data-s="Čo ešte chýba">Výroba a prehrávanie v hre.</td></tr>
+<tr><td data-s="Časť">Plynulosť</td><td data-s="Stav">59,7 až 59,9 obrazu za sekundu aj v bitke 80 jednotiek.</td><td data-s="Čo ešte chýba">Nič naliehavé.</td></tr></table>
+<figure><a href="img/plamene.jpg"><img src="img/plamene.jpg" alt="Plamene pred a po" loading="lazy"></a><figcaption>Plamene pred opravou a po nej (iný okamih tej istej bitky).</figcaption></figure>
+<figure><a href="img/vozidla.jpg"><img src="img/vozidla.jpg" alt="Vozidlá" loading="lazy"></a><figcaption>Prečo sú vozidlá na rade: vľavo remaster, v strede a vpravo naše jednotky v rovnakom zväčšení.</figcaption></figure>
+
+<h2 id="poucenia">5. Čo sme sa naučili</h2>
+<h3>Osvedčilo sa</h3><ul>
+<li>Zväčšovať <b>celú mapu naraz</b>. Dlaždice zväčšené po jednej na seba nenadväzujú.</li>
+<li>Nastavovať úpravy <b>podľa materiálu</b>. Zrno pomáha pôde a skalám, vode, asfaltu a snehu škodí.</li>
+<li>Budovám dať hladký obrys, pechote len mierne doostrenie.</li>
+<li>Nechať hru kresliť po starom a veľkú kresbu klásť na jej miesto. Pravidlá hry ostávajú nedotknuté a dá sa kedykoľvek prepnúť.</li>
+<li>Mať zálohu a jeden recept, z ktorého sa všetko dá vyrobiť znova.</li></ul>
+<h3>Neosvedčilo sa</h3><ul>
+<li>Veľký zväčšovací model na filmy: pridáva jagavé bodky, ktoré v obraze neboli.</li>
+<li>Vrátiť zrno všade: na zábradlí a cestách robí falošné čiary.</li>
+<li>Veriť jednému číslu. Meranie „podobnosti s remasterom“ neukázalo, čo vyzerá lepšie, rozhodlo až oko.</li>
+<li>Spustiť dve náročné úlohy na grafickej karte naraz. Ovládač padá a obrázky sú čierne.</li>
+<li>Rovnaká kresba zväčšená viackrát nemusí vyjsť rovnako. Jedna z ôsmich kresieb pôdy mala dvakrát viac detailu a svietila na mape ako kosoštvorec. Preto teraz ostrosť skupiny vyrovnávame.</li></ul>
+<figure><a href="img/pokus_obrys.jpg"><img src="img/pokus_obrys.jpg" alt="Hladký obrys" loading="lazy"></a><figcaption>Hladký obrys budov: originál, dnešný stav, nové nastavenie z editora.</figcaption></figure>
+
+<h2 id="moznosti">6. Aké máme možnosti</h2>
+<table><tr><th>Cesta</th><th>Na čo sa hodí</th><th>Výsledok</th><th>Práca</th><th>Riziko</th></tr>
+<tr><td data-s="Cesta"><b>Editor</b> (hotový)</td><td data-s="Na čo sa hodí">Budovy, terén</td><td data-s="Výsledok">Čistejšie, ale verné originálu</td><td data-s="Práca">Malá</td><td data-s="Riziko">Žiadne, dá sa vrátiť</td></tr>
+<tr><td data-s="Cesta"><b>Gemini</b></td><td data-s="Na čo sa hodí">Najviditeľnejšie budovy, ktoré sa málo hýbu</td><td data-s="Výsledok">Nový detail</td><td data-s="Práca">Stredná, ručná kontrola každej</td><td data-s="Riziko">Posunie tvar, animácie prestanú sedieť</td></tr>
+<tr><td data-s="Cesta"><b>3D modely</b></td><td data-s="Na čo sa hodí">Vozidlá a lietadlá, neskôr pechota</td><td data-s="Výsledok">Najlepší, úroveň remasteru</td><td data-s="Práca">Veľká, ale na 42 modelov</td><td data-s="Riziko">Kvalita modelov z AI kolíše</td></tr>
+<tr><td data-s="Cesta"><b>Vlastný model</b> učený na dvojiciach originál a remaster</td><td data-s="Na čo sa hodí">Budovy vo veľkom</td><td data-s="Výsledok">Neistý</td><td data-s="Práca">Veľká</td><td data-s="Riziko">Odborné ladenie, nejasné práva, TS má iný štýl</td></tr>
+<tr><td data-s="Cesta"><b>Video model</b></td><td data-s="Na čo sa hodí">Filmy</td><td data-s="Výsledok">Veľmi dobrý</td><td data-s="Práca">Jedna noc počítača</td><td data-s="Riziko">Malé</td></tr></table>
+<div class="box navrh"><b>Odporúčanie:</b> budovy dokončiť editorom, filmy vyrobiť, vozidlá urobiť v 3D. Gemini použiť na pár budov, ktoré sú na očiach stále, a na podklady pre 3D modely. Vlastný model neskúšať, kým tieto cesty neprinesú všetko, čo môžu.</div>
+
+<h2 id="gemini">7. Prekresľovanie v Gemini</h2>
+<p>Editor už vie snímku uložiť a prekreslenú vrátiť. Gemini je silné v materiáloch: z rozmazanej plochy spraví plech, betón či hrdzu. Slabé je v presnosti, rado posunie hranu, pridá okno alebo zmení uhol.</p>
+<h3>Postup na jednu budovu</h3><ol>
+<li>V editore vyberte budovu a kliknite na <b>Uložiť snímku ako PNG…</b></li>
+<li>V Gemini priložte snímku a zadajte pokyn uvedený nižšie. Nechajte si spraviť 3 až 4 verzie.</li>
+<li>Vyberte verziu, ktorej obrys sadne na originál. Čo trčí mimo neho, hra nenakreslí.</li>
+<li>Vložte ju späť cez <b>Vložiť prekreslenú…</b> a podržaným medzerníkom ju porovnajte s dneškom.</li>
+<li>Pustite animáciu. Ak sa vrtuľa alebo svetlo „odlepí“, dané miesto v prekreslenej snímke nahraďte pôvodným.</li>
+<li>Zapíšte do hry a pozrite si budovu celú aj poškodenú.</li></ol>
+<div class="box"><b>Pokyn na skopírovanie</b><br>„Prekresli túto budovu z hry vo vyššej kvalite. Zachovaj presne rovnaký obrys, uhol pohľadu, veľkosť, umiestnenie a všetky časti. Nič nepridávaj, neposúvaj a neorezávaj. Vylepši len materiály: oceľ, betón, sklo, jemné opotrebenie. Svetlo ostáva rovnaké. Sivé plochy určené pre farbu hráča nechaj čisto sivé. Pozadie nechaj jednofarebné.“</div>
+<h3>Na čo si dať pozor</h3><ul>
+<li><b>Každá budova má viac podôb:</b> celú, poškodenú, animácie a niekedy snehovú verziu. Prekreslite najprv celú a poškodenú si vypýtajte z nej, aby k sebe patrili.</li>
+<li><b>Animácie stavania</b> majú veľa snímok. Tie cez Gemini nerobte, medzi snímkami by kresba blikala.</li>
+<li><b>Pechota a vozidlá</b> sa takto nedajú. Majú desiatky až stovky snímok, ktoré musia navzájom sedieť.</li>
+<li>Do všetkých obrázkov vkladá Google neviditeľnú značku SynthID.</li></ul>
+<h3>Cena pri automatickom použití</h3>
+<p>Cez aplikáciu Gemini to ide ručne. Pri väčšom množstve by sme mohli použiť platené rozhranie pre programy. Podľa cenníka Googlu stojí model Nano Banana 3 asi 0,05 USD za obrázok 2K a 0,11 USD za 4K, bezplatná verzia pre obrázky nie je. Vie vraj aj priehľadné pozadie. Ceny som čítal cez zhrnutie stránky, pred použitím ich treba overiť.</p>
+<p>Budov, ktoré sa dajú v základnej hre stavať, je asi 45. Pri piatich pokusoch na každú by to vyšlo približne na <b>12 USD</b>. Drahšia než obrázky by bola kontrola.</p>
+
+<h2 id="modely">8. 3D modely po vzore Lemon Sky</h2>
+<p>Remaster musel vykresliť takmer 30-tisíc snímok, lebo pôvodné hry mali všetko ploché. Tiberian Sun má <b>vozidlá a lietadlá priestorové</b> už od začiatku. Náš OpenTS vie, ako je každá časť v danej chvíli natočená a naklonená.</p>
+<div class="box navrh"><b>Hlavný nápad:</b> nevykresľovať vopred nič. Vymeniť hrubý model za podrobný a hra ho bude kresliť v rovnakej polohe. Jeden model tak pokryje všetky natočenia, svahy aj otáčanie veže.</div>
+<table><tr><th>Skupina</th><th>Počet</th><th>Ako</th></tr>
+<tr><td data-s="Skupina">Vozidlá s priestorovým modelom</td><td data-s="Počet">34</td><td data-s="Ako">Nový model priamo v hre</td></tr>
+<tr><td data-s="Skupina">Lietadlá a vznášadlá</td><td data-s="Počet">8</td><td data-s="Ako">Rovnako</td></tr>
+<tr><td data-s="Skupina">Kráčajúce stroje kreslené ako obrázky (Titan, Wolverine, Juggernaut…)</td><td data-s="Počet">niekoľko</td><td data-s="Ako">Vykresliť snímky v Blenderi ako remaster</td></tr>
+<tr><td data-s="Skupina">Pechota</td><td data-s="Počet">29 druhov</td><td data-s="Ako">Model s kostrou a animáciami, najťažšia časť</td></tr>
+<tr><td data-s="Skupina">Budovy</td><td data-s="Počet">asi 45 staviteľných</td><td data-s="Ako">Až nakoniec, zväčšené vyzerajú dobre</td></tr></table>
+<p>Počty sú zo súborov s pravidlami hry spolu s Firestormom, budovy len zo základnej hry.</p>
+<h3>Ako vznikne jeden model</h3><ol>
+<li><b>Podklad.</b> Pôvodný priestorový model z hry určí rozmery. Vzhľad doplnia zábery z filmov, kde sú tie isté stroje v oveľa väčšom detaile.</li>
+<li><b>Čistý obrázok.</b> Gemini z podkladov nakreslí stroj na prázdnom pozadí, najlepšie spredu, z boku a zozadu.</li>
+<li><b>Prvý model.</b> Program na prevod obrázka do 3D vyrobí hrubú verziu.</li>
+<li><b>Úprava v Blenderi.</b> Zjednodušiť, zarovnať na pôvodné rozmery, oddeliť vežu a hlaveň, označiť miesta pre farbu hráča.</li>
+<li><b>Kontrola v hre</b> proti originálu, pri normálnej veľkosti aj zblízka.</li></ol>
+<h3>Nástroje na prevod obrázka do 3D</h3>
+<table><tr><th>Nástroj</th><th>Kde pobeží</th><th>Licencia</th><th>Poznámka</th></tr>
+<tr><td data-s="Nástroj"><b>TRELLIS.2</b> (Microsoft)</td><td data-s="Kde pobeží">Na internete; tretia strana uvádza najmenej 16 GB pamäte karty</td><td data-s="Licencia">MIT, voľná</td><td data-s="Poznámka">Prvá voľba. Služby pýtajú podľa zdroja asi 0,02 až 0,45 USD za model.</td></tr>
+<tr><td data-s="Nástroj"><b>Hunyuan3D 2.1</b> (Tencent)</td><td data-s="Kde pobeží">10 GB na tvar, 21 GB na povrch</td><td data-s="Licencia"><b>Neplatí v EÚ</b></td><td data-s="Poznámka">Nepoužiť.</td></tr>
+<tr><td data-s="Nástroj"><b>Blender</b></td><td data-s="Kde pobeží">Na domácom počítači</td><td data-s="Licencia">Voľný</td><td data-s="Poznámka">Treba nainštalovať. Bez ručnej úpravy sa nezaobídeme.</td></tr></table>
+<p>Karta GTX 1060, na ktorej vyvíjame, má 6 GB, takže samotný prevod musí bežať na internete. Hra s hotovými modelmi pôjde aj na nej, výkon však treba zmerať.</p>
+<h3>Nastavenie kamery pre Blender</h3>
+<p>Vypočítané z rozmerov dlaždice 48×24, v Blenderi zatiaľ neskúšané:</p><ul>
+<li>kamera bez perspektívy (Orthographic), natočenie X = 60°, Z = 45°,</li>
+<li>jedno políčko mapy má v 4× na šírku 192 bodov,</li>
+<li>jeden stupeň výšky terénu je 0,41 strany políčka,</li>
+<li>svetlo a tieň treba zladiť s budovami, ktoré v hre ostanú pôvodné.</li></ul>
+<div class="box navrh"><b>Začať jedným kusom.</b> Navrhujem tank Tick Tank alebo ťažobný stroj: jednoduchý tvar, vidno ich neustále. Ak jeden model v hre nepresvedčí, nestratíme mesiace práce.</div>
+<h3>Rýchla pomoc dovtedy</h3>
+<p>Aj dnešné vozidlá sa dajú zlepšiť. Hladké prechody medzi kockami ich teraz priveľmi rozmazávajú. Miernym doostrením, vyšším kontrastom a tmavším okrajom, aký má remaster, by sa mali lepšie odlíšiť od zeme. Zatiaľ je to neskúšaný návrh.</p>
+
+<h2 id="cgi">9. Filmy: čistenie a zväčšenie</h2>
+<p>Hra má <b>89 celoobrazovkových filmov, spolu 79,5 minúty</b>, vo veľkosti 640×400 a 15 obrazov za sekundu. K tomu 7 malých do bočného panela. Kazia ich tri veci:</p><ul>
+<li><b>zrno</b>, lebo film používa len 32 768 farieb a prechody napodobňuje bodkami,</li>
+<li><b>kocky 4×4</b> z kompresie, najmä v ohni a na hranách,</li>
+<li><b>trhaný pohyb</b> pri 15 obrazoch za sekundu.</li></ul>
+<figure><a href="img/nase_filmy.jpg"><img src="img/nase_filmy.jpg" alt="Naše filmy" loading="lazy"></a><figcaption>Skúška na filmoch z Tiberian Sun. Vľavo od čiary originál, vpravo nová verzia.</figcaption></figure>
+<table><tr><th>Skúšaný postup</th><th>Výsledok</th><th>Čas na snímku</th></tr>
+<tr><td data-s="Skúšaný postup"><b>Real-ESRGAN, model pre video</b></td><td data-s="Výsledok">Zmizne zrno aj väčšina kociek, tváre ostávajú verné. <b>Vybraný.</b></td><td data-s="Čas na snímku">0,25 až 0,37 s</td></tr>
+<tr><td data-s="Skúšaný postup">Real-ESRGAN, veľký model</td><td data-s="Výsledok">Ostrejší, ale zo svetiel robí jagavé škvrny</td><td data-s="Čas na snímku">5 s, celá hra asi 100 hodín</td></tr>
+<tr><td data-s="Skúšaný postup">Vlastné čistenie zrna vopred</td><td data-s="Výsledok">Vybranému modelu nepomohlo, obraz je mäkší</td><td data-s="Čas na snímku">–</td></tr></table>
+<p>Všetky filmy by trvali približne <b>5 až 7,5 hodiny</b>. V kvalite ukážky by mali okolo 14 GB, pri úspornejšom nastavení odhadujem 6 GB.</p>
+<p>Cestou sa ukázalo, že bežný program ffmpeg číta tieto filmy s chybou. Po strihu vynechá novú sadu kociek a v obraze ostanú farebné chyby. Preto máme vlastné čítanie podľa zdrojového kódu hry.</p>
+<h3>Čo ďalej s filmami</h3><ul>
+<li><b>Prehrávanie v hre.</b> Hra by ďalej prehrávala pôvodný film aj so zvukom a naša časť by ku každej snímke ukázala tú istú z nového súboru. Zvuk aj preskakovanie by ostali bez zmeny. Windows si takéto video vie prehrať sám.</li>
+<li><b>30 obrazov za sekundu</b> ako remaster. Pri dymu a výbuchoch vznikajú chyby, preto najprv ukážka a voľba v nastaveniach.</li>
+<li><b>Lepšie modely.</b> Stiahol som tri druhy modelov, vrátane jedného, ktorý sleduje 13 snímok naraz. Zatiaľ sú <b>nevyskúšané</b>. Model SeedVR2 vyzerá sľubne, na 6 GB karte však bude veľmi pomalý.</li>
+<li><b>Filmy od fanúšikov.</b> Autor No Strings zverejnil na YouTube zväčšené filmy z Tiberian Sun. Dajú sa použiť na porovnanie, práva na použitie nepoznáme.</li></ul>
+
+<h2 id="prava">10. Čo dovoľuje EA</h2>
+<p>EA má pravidlá pre fanúšikovské úpravy C&amp;C, posledná verzia je z februára 2025. Moje čítanie nenahrádza právnika:</p><ul>
+<li>Úprava musí byť <b>zadarmo</b>. Príspevky sa dajú prijímať len mimo hry a prispievateľ nesmie dostať výhodu.</li>
+<li>Na stránke aj v priečinku musí byť veta: <i>„EA has not endorsed and does not support this product.“</i></li>
+<li>Nesmie obsahovať <b>hudobné súbory</b> z C&amp;C. O filmoch pravidlá nehovoria, ale filmy hudbu obsahujú.</li>
+<li>Logá a obrázky EA sa nesmú používať na propagáciu.</li>
+<li>O umelej inteligencii ani o prenose grafiky z remasteru do inej hry v pravidlách nič nie je. Tiberian Sun sa v zozname hier nespomína, pravidlá však hovoria o všetkých hrách C&amp;C.</li></ul>
+<div class="box navrh"><b>Odporúčanie:</b> grafiku z remasteru do našej hry nekopírovať, len sa z nej učiť. Pri filmoch zverejniť radšej nástroj, ktorý si ich vyrobí z vlastnej kópie hry. Pred zverejnením čohokoľvek z vlastného modelu sa spýtať EA.</div>
+
+<h2 id="plan">11. Plán vývoja</h2>
+<p>Poradie je môj návrh. Každý míľnik sa dá používať samostatne a začína malou skúškou.</p>
+<table><tr><th>Míľnik</th><th>Čo pribudne</th><th>Hotové, keď</th><th>Závisí od</th></tr>
+<tr><td data-s="Míľnik"><b>1. Dokončiť dnešok</b></td><td data-s="Čo pribudne">Budovy s hladkým obrysom, terén so zrnom, mapy šarvátok vcelku</td><td data-s="Hotové, keď">Všetko je zapísané a odohrajú sa tri misie bez chyby</td><td data-s="Závisí od">Výberu nastavení v editore</td></tr>
+<tr><td data-s="Míľnik"><b>2. Filmy</b></td><td data-s="Čo pribudne">Všetkých 89 filmov čistých a väčších, prehrávanie v OpenTS</td><td data-s="Hotové, keď">Kampaň prehrá filmy so zvukom a dajú sa preskočiť</td><td data-s="Závisí od">Schválenia ukážky</td></tr>
+<tr><td data-s="Míľnik"><b>3. Čitateľnejšie vozidlá</b></td><td data-s="Čo pribudne">Ostrejšie dnešné modely s tmavším okrajom</td><td data-s="Hotové, keď">Porovnanie pred a po presvedčí, plynulosť neklesne pod 59 obrazov/s</td><td data-s="Závisí od">–</td></tr>
+<tr><td data-s="Míľnik"><b>4. Prvý 3D stroj</b></td><td data-s="Čo pribudne">Jeden nový model kreslený priamo v hre</td><td data-s="Hotové, keď">Otáča sa, jazdí po svahu, má farbu hráča a tieň</td><td data-s="Závisí od">Blendera, internetovej služby</td></tr>
+<tr><td data-s="Míľnik"><b>5. Vzorové budovy</b></td><td data-s="Čo pribudne">Päť budov GDI a päť Nod prekreslených v Gemini</td><td data-s="Hotové, keď">Sedia animácie aj poškodená podoba</td><td data-s="Závisí od">Editora</td></tr>
+<tr><td data-s="Míľnik"><b>6. Všetky vozidlá</b></td><td data-s="Čo pribudne">42 modelov po skupinách: GDI, Nod, civilné, Firestorm</td><td data-s="Hotové, keď">V hre nie je žiadny starý model</td><td data-s="Závisí od">Úspechu míľnika 4</td></tr>
+<tr><td data-s="Míľnik"><b>7. Pechota a kráčajúce stroje</b></td><td data-s="Čo pribudne">Titan, Wolverine, potom vojaci</td><td data-s="Hotové, keď">Chôdza, streľba aj smrť sedia snímku po snímke</td><td data-s="Závisí od">Míľnika 6</td></tr>
+<tr><td data-s="Míľnik"><b>8. Vydanie</b></td><td data-s="Čo pribudne">Inštalátor, návod, prepínače jednotlivých častí</td><td data-s="Hotové, keď">Čistá inštalácia funguje na druhom počítači</td><td data-s="Závisí od">Kontroly prekladu a práv</td></tr></table>
+<h3>Menšie nápady do zásoby</h3><ul><li>hladké lúče svetlometov,</li><li>hladký okraj neprebádanej mapy,</li><li>jemnejšie hrany dlaždíc na náhodných mapách,</li><li>obrazovka výsledkov v 4×.</li></ul>
+
+<h2 id="rozhodnut">12. O čom treba rozhodnúť</h2><ol>
+<li><b>Filmy:</b> je ukážka dosť dobrá? Ak áno, vyrobia sa všetky cez noc.</li>
+<li><b>Budovy:</b> vyhovuje obrys 100 a ostrosť 50, alebo má byť zásah miernejší?</li>
+<li><b>Vozidlá:</b> ktorý stroj má byť prvý v 3D a či smieme použiť platenú internetovú službu.</li>
+<li><b>Štýl:</b> ostať čo najbližšie k originálu, alebo ísť do detailu ako remaster?</li></ol>
+
+<h2 id="kde">13. Kde čo nájdete</h2>
+<table><tr><th>Vec</th><th>Miesto v priečinku projektu</th></tr>
+<tr><td data-s="Vec">Editor grafiky a návod</td><td data-s="Miesto v priečinku projektu"><code>editor_grafiky.bat</code>, <code>upscale_textur\editor\navod</code></td></tr>
+<tr><td data-s="Vec">Filmové ukážky</td><td data-s="Miesto v priečinku projektu"><code>upscale_textur\filmy\ukazky</code></td></tr>
+<tr><td data-s="Vec">Výroba filmov</td><td data-s="Miesto v priečinku projektu"><code>upscale_textur\filmy\film.py</code>, čítanie formátu <code>vqa.py</code></td></tr>
+<tr><td data-s="Vec">Výroba terénu, máp a objektov</td><td data-s="Miesto v priečinku projektu"><code>upscale_textur\nastroje</code></td></tr>
+<tr><td data-s="Vec">Technika remasteru</td><td data-s="Miesto v priečinku projektu"><code>POSTUP_REMASTER.md</code>, <code>upscale_textur\ANALYZA_REMASTER_GRAFIKA.md</code></td></tr>
+<tr><td data-s="Vec">Zmeny v OpenTS</td><td data-s="Miesto v priečinku projektu"><code>qol\opents\ts-hires.patch</code></td></tr>
+<tr><td data-s="Vec">Denník prác</td><td data-s="Miesto v priečinku projektu"><code>DOKUMENTACIA.md</code>, obrázky v <code>ukazky</code></td></tr></table>
+
+<h2 id="zdroje">14. Zdroje</h2><ul>
+<li><a href="https://www.gamedeveloper.com/design/ea-s-strategy-for-remastering-i-command-conquer-i-">Game Developer: EA's strategy for remastering Command &amp; Conquer</a></li>
+<li><a href="https://geekculture.co/geek-interview-experiencing-command-conquer-remastered-with-lemon-sky-studios/">Geek Culture: rozhovor s Lemon Sky Studios</a></li>
+<li><a href="https://www.gamewatcher.com/command-and-conquer-remastered-fmv">GameWatcher: filmy v remasteri</a> (pôvodný článok EA už nie je dostupný)</li>
+<li><a href="https://www.ea.com/games/command-and-conquer/news/modding-faq">EA: pravidlá pre úpravy C&amp;C</a></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/pricing">Google: cenník Gemini</a></li>
+<li><a href="https://huggingface.co/microsoft/TRELLIS.2-4B">TRELLIS.2</a>, <a href="https://codesota.com/news/trellis-2-3d-generation">nároky podľa CodeSOTA</a>, <a href="https://runware.ai/models/microsoft-trellis-2">ceny Runware</a>, <a href="https://www.mindstudio.ai/models/trellis-2">ceny MindStudio</a></li>
+<li><a href="https://huggingface.co/tencent/Hunyuan3D-2.1">Hunyuan3D 2.1</a></li>
+<li><a href="https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler">SeedVR2</a></li>
+<li><a href="https://forums.cncnet.org/topic/11709-is-it-possible-to-ai-upscale-tiberian-sun-cutscenes">CnCNet: zväčšené filmy Tiberian Sun</a></li>
+<li>Vlastné merania na súboroch nainštalovaného remasteru a Tiberian Sun, 24. a 25. 12. 2026</li></ul>
+<footer><p>EA has not endorsed and does not support this product.</p><p>Fanúšikovský rozbor. Command &amp; Conquer a obrázky z hier patria Electronic Arts. <a href="biblia.pdf">Stiahnuť ako PDF</a></p></footer>
+<a id="hore" href="#zaciatok">Hore ↑</a></body></html>
