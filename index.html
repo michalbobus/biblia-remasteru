@@ -23,7 +23,7 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <li>Umelá inteligencia v remasteri robila len filmy, a aj tie majú rozlíšenie iba okolo 720×396. Naše filmy majú 640×400 už v pôvodnej hre.</li>
 <li>Terén, budovy, ponuky a plynulý pohyb už máme na veľmi dobrej úrovni. Najslabšie sú <b>vozidlá</b> a <b>pechota</b>.</li>
 <li>Najväčší posun za rozumnú prácu prinesú nové 3D modely vozidiel: je ich len 42 a hra ich môže otáčať sama, takže netreba kresliť tisíce snímok.</li>
-<li>Filmy sa od 25. decembra vyrábajú vo veľkosti 2560×1600. Potom ich ešte treba naučiť hru prehrávať.</li></ul></div>
+<li>Filmy sú hotové vo veľkosti 2560×1600 a hra ich od 25. decembra aj prehráva.</li></ul></div>
 
 <p>Zelené rámčeky sú <b>návrhy od Claude</b>, nie schválené rozhodnutia. Pri údajoch, ktoré som nemohol overiť, je to napísané.</p>
 <nav><b>Obsah</b><ol><li><a href="#ako">Ako remaster funguje</a></li><li><a href="#grafika">Ako vznikla jeho grafika</a></li><li><a href="#filmy-r">Ako vznikli jeho filmy</a></li><li><a href="#dnes">Kde je dnes Tiberian Sun</a></li><li><a href="#poucenia">Čo sme sa naučili</a></li><li><a href="#moznosti">Aké máme možnosti</a></li><li><a href="#gemini">Prekresľovanie v Gemini</a></li><li><a href="#modely">3D modely po vzore Lemon Sky</a></li><li><a href="#cgi">Filmy: čistenie a zväčšenie</a></li><li><a href="#prava">Čo dovoľuje EA</a></li><li><a href="#plan">Plán vývoja</a></li><li><a href="#rozhodnut">O čom treba rozhodnúť</a></li><li><a href="#kde">Kde čo nájdete</a></li><li><a href="#zdroje">Zdroje</a></li></ol></nav>
@@ -75,7 +75,7 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <tr><td data-s="Časť">Vozidlá</td><td data-s="Stav"><b>Slabé, okrem prvého.</b> Tick Tank má nový podrobný model. Ostatné kreslíme z pôvodných, hrubých.</td><td data-s="Čo ešte chýba">Nové modely pre zvyšných 41 strojov.</td></tr>
 <tr><td data-s="Časť">Pechota</td><td data-s="Stav"><b>Slabá.</b> Postava má v origináli len niekoľko bodov.</td><td data-s="Čo ešte chýba">Skutočný detail. Žiadne zväčšenie ho nevymyslí spoľahlivo.</td></tr>
 <tr><td data-s="Časť">Ponuky, písma, ikony</td><td data-s="Stav">V 4×, po slovensky.</td><td data-s="Čo ešte chýba">Obrazovka výsledkov, výber misie treba overiť v hre.</td></tr>
-<tr><td data-s="Časť">Filmy</td><td data-s="Stav">V hre pôvodné. Nové sa od 25. 12. vyrábajú.</td><td data-s="Čo ešte chýba">Prehrávanie nových filmov v hre.</td></tr>
+<tr><td data-s="Časť">Filmy</td><td data-s="Stav">Hotové, vyčistené a zväčšené. Hra ich prehráva na celú obrazovku aj na radare.</td><td data-s="Čo ešte chýba">Pozrieť všetky pri hraní kampaní.</td></tr>
 <tr><td data-s="Časť">Plynulosť</td><td data-s="Stav">59,7 až 59,9 obrazu za sekundu aj v bitke 80 jednotiek.</td><td data-s="Čo ešte chýba">Nič naliehavé.</td></tr></table>
 <figure><a href="img/plamene.jpg"><img src="img/plamene.jpg" alt="Plamene pred a po" loading="lazy"></a><figcaption>Plamene pred opravou a po nej (iný okamih tej istej bitky).</figcaption></figure>
 <figure><a href="img/vozidla.jpg"><img src="img/vozidla.jpg" alt="Vozidlá" loading="lazy"></a><figcaption>Prečo sú vozidlá na rade: vľavo remaster, v strede a vpravo naše jednotky v rovnakom zväčšení.</figcaption></figure>
@@ -167,10 +167,10 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <tr><td data-s="Skúšaný postup"><b>Real-ESRGAN, model pre video</b></td><td data-s="Výsledok">Zmizne zrno aj väčšina kociek, tváre ostávajú verné. <b>Vybraný.</b></td><td data-s="Čas na snímku">0,25 až 0,37 s</td></tr>
 <tr><td data-s="Skúšaný postup">Real-ESRGAN, veľký model</td><td data-s="Výsledok">Ostrejší, ale zo svetiel robí jagavé škvrny</td><td data-s="Čas na snímku">5 s, celá hra asi 100 hodín</td></tr>
 <tr><td data-s="Skúšaný postup">Vlastné čistenie zrna vopred</td><td data-s="Výsledok">Vybranému modelu nepomohlo, obraz je mäkší</td><td data-s="Čas na snímku">–</td></tr></table>
-<p>Celý 106-sekundový film trval 7 minút a 47 sekúnd a má 110 MB. Výroba všetkých filmov sa začala 25. 12. o 15:26. Podľa prvej polovice potrvá spolu <b>asi 5 a štvrť hodiny</b> a filmy budú mať asi 6 GB. Každý hotový film sa hneď celý prehrá a skontroluje sa počet snímok.</p>
+<p>Celý 106-sekundový film trval 7 minút a 47 sekúnd a má 110 MB. Výroba všetkých 96 filmov trvala 25. 12. <b>5 hodín a 3 minúty</b> a ani jeden nezlyhal. Spolu majú asi 6 GB. Každý hotový film sa hneď celý prehrá a skontroluje sa počet snímok.</p>
 <p>Cestou sa ukázalo, že bežný program ffmpeg číta tieto filmy s chybou. Po strihu vynechá novú sadu kociek a v obraze ostanú farebné chyby. Preto máme vlastné čítanie podľa zdrojového kódu hry.</p>
 <h3>Čo ďalej s filmami</h3><ul>
-<li><b>Prehrávanie v hre.</b> Hra by ďalej prehrávala pôvodný film aj so zvukom a naša časť by ku každej snímke ukázala tú istú z nového súboru. Zvuk aj preskakovanie by ostali bez zmeny. Windows si takéto video vie prehrať sám.</li>
+<li><b>Prehrávanie v hre je hotové.</b> Hra ďalej prehráva pôvodný film aj so zvukom a naša časť ku každej snímke ukáže tú istú z nového súboru. Zvuk aj preskakovanie klávesom Esc ostali bez zmeny. V skúške s filmom dlhým 1 586 snímok nemeškala ani jedna. Ak nový súbor chýba, ukáže sa pôvodný film.</li>
 <li><b>30 obrazov za sekundu</b> ako remaster. Pri dymu a výbuchoch vznikajú chyby, preto najprv ukážka a voľba v nastaveniach.</li>
 <li><b>Lepšie modely.</b> Stiahol som tri druhy modelov, vrátane jedného, ktorý sleduje 13 snímok naraz. Zatiaľ sú <b>nevyskúšané</b>. Model SeedVR2 vyzerá sľubne, na 6 GB karte však bude veľmi pomalý.</li>
 <li><b>Filmy od fanúšikov.</b> Autor No Strings zverejnil na YouTube zväčšené filmy z Tiberian Sun. Dajú sa použiť na porovnanie, práva na použitie nepoznáme.</li></ul>
@@ -188,7 +188,7 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <p>Poradie je môj návrh. Každý míľnik sa dá používať samostatne a začína malou skúškou.</p>
 <table><tr><th>Míľnik</th><th>Čo pribudne</th><th>Hotové, keď</th><th>Závisí od</th></tr>
 <tr><td data-s="Míľnik"><b>1. Dokončiť dnešok</b></td><td data-s="Čo pribudne">Budovy s hladkým obrysom, terén so zrnom, mapy šarvátok vcelku</td><td data-s="Hotové, keď">Všetko je zapísané a odohrajú sa tri misie bez chyby</td><td data-s="Závisí od">Výberu nastavení v editore</td></tr>
-<tr><td data-s="Míľnik"><b>2. Filmy</b></td><td data-s="Čo pribudne">Všetkých 89 filmov čistých a väčších, prehrávanie v OpenTS</td><td data-s="Hotové, keď">Kampaň prehrá filmy so zvukom a dajú sa preskočiť</td><td data-s="Závisí od">Ukážka schválená, výroba beží od 25. 12. Prehrávanie v hre treba dorobiť.</td></tr>
+<tr><td data-s="Míľnik"><b>2. Filmy</b></td><td data-s="Čo pribudne">Všetkých 89 filmov čistých a väčších, prehrávanie v OpenTS</td><td data-s="Hotové, keď">Kampaň prehrá filmy so zvukom a dajú sa preskočiť</td><td data-s="Závisí od"><b>Hotové 25. 12.</b> Celú kampaň s filmami treba ešte prejsť.</td></tr>
 <tr><td data-s="Míľnik"><b>3. Čitateľnejšie vozidlá</b></td><td data-s="Čo pribudne">Ostrejšie dnešné modely s tmavším okrajom</td><td data-s="Hotové, keď">Porovnanie pred a po presvedčí, plynulosť neklesne pod 59 obrazov/s</td><td data-s="Závisí od">–</td></tr>
 <tr><td data-s="Míľnik"><b>4. Prvý 3D stroj</b></td><td data-s="Čo pribudne">Jeden nový model kreslený priamo v hre</td><td data-s="Hotové, keď">Otáča sa, jazdí po svahu, má farbu hráča a tieň</td><td data-s="Závisí od"><b>Hotové 25. 12.</b> Svah treba ešte overiť.</td></tr>
 <tr><td data-s="Míľnik"><b>5. Vzorové budovy</b></td><td data-s="Čo pribudne">Päť budov GDI a päť Nod prekreslených v Gemini</td><td data-s="Hotové, keď">Sedia animácie aj poškodená podoba</td><td data-s="Závisí od">Editora</td></tr>
@@ -198,7 +198,7 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <h3>Menšie nápady do zásoby</h3><ul><li>hladké lúče svetlometov,</li><li>hladký okraj neprebádanej mapy,</li><li>jemnejšie hrany dlaždíc na náhodných mapách,</li><li>obrazovka výsledkov v 4×.</li></ul>
 
 <h2 id="rozhodnut">12. O čom treba rozhodnúť</h2><ol>
-<li><b>Filmy:</b> má sa teraz dorobiť ich prehrávanie v hre?</li>
+<li><b>Filmy:</b> vyhovuje ich vzhľad pri hraní?</li>
 <li><b>Budovy:</b> vyhovuje obrys 100 a ostrosť 50, alebo má byť zásah miernejší?</li>
 <li><b>Vozidlá:</b> vyhovuje vzhľad prvého stroja a má sa pokračovať ďalšími?</li>
 <li><b>Štýl:</b> ostať čo najbližšie k originálu, alebo ísť do detailu ako remaster?</li></ol>
