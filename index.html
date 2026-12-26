@@ -25,6 +25,7 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <li>Všetkých 42 vozidiel a lietadiel má od 25. decembra nové podrobné 3D modely. Hra ich otáča sama, takže netreba kresliť tisíce snímok.</li>
 <li>Filmy sú hotové vo veľkosti 2560×1600 a hra ich od 25. decembra aj prehráva, so slovenskými alebo anglickými titulkami.</li></ul></div>
 
+<p><b>Video:</b> <a href="https://youtu.be/maUVPML71oc">pôvodná grafika a remaster vedľa seba</a> (YouTube, 4:11).</p>
 <p>Zelené rámčeky sú <b>návrhy od Claude</b>, nie schválené rozhodnutia. Pri údajoch, ktoré som nemohol overiť, je to napísané.</p>
 <nav><b>Obsah</b><ol><li><a href="#ako">Ako remaster funguje</a></li><li><a href="#grafika">Ako vznikla jeho grafika</a></li><li><a href="#filmy-r">Ako vznikli jeho filmy</a></li><li><a href="#dnes">Kde je dnes Tiberian Sun</a></li><li><a href="#poucenia">Čo sme sa naučili</a></li><li><a href="#moznosti">Aké máme možnosti</a></li><li><a href="#gemini">Prekresľovanie v Gemini</a></li><li><a href="#modely">3D modely po vzore Lemon Sky</a></li><li><a href="#cgi">Filmy: čistenie a zväčšenie</a></li><li><a href="#prava">Čo dovoľuje EA</a></li><li><a href="#plan">Plán vývoja</a></li><li><a href="#rozhodnut">O čom treba rozhodnúť</a></li><li><a href="#kde">Kde čo nájdete</a></li><li><a href="#zdroje">Zdroje</a></li></ol></nav>
 
@@ -77,7 +78,7 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <tr><td data-s="Časť">Ponuky, písma, ikony</td><td data-s="Stav">V 4×, po slovensky. Ponuka je od 26. 12. na celú výšku obrazovky ako filmy, takže obraz medzi nimi neskáče.</td><td data-s="Čo ešte chýba">Obrazovka výsledkov. Hru po sieti treba vyskúšať s druhým hráčom.</td></tr>
 <tr><td data-s="Časť">Filmy</td><td data-s="Stav">Hotové, vyčistené a zväčšené. Hra ich prehráva na celú obrazovku aj na radare, s titulkami.</td><td data-s="Čo ešte chýba">Pozrieť všetky pri hraní kampaní a skontrolovať preklad titulkov.</td></tr>
 <tr><td data-s="Časť">Plynulosť</td><td data-s="Stav">59,7 až 59,9 obrazu za sekundu aj v bitke 80 jednotiek.</td><td data-s="Čo ešte chýba">Nič naliehavé.</td></tr></table>
-<figure><a href="img/porovnanie.jpg"><img src="img/porovnanie.jpg" alt="Pôvodná grafika a remaster vedľa seba" loading="lazy"></a><figcaption>Útok na základňu Nod, záber z porovnávacieho videa: vľavo pôvodná grafika, vpravo nová. Obe polovice kreslí OpenTS v rovnakom rozlíšení.</figcaption></figure>
+<figure><a href="img/porovnanie.jpg"><img src="img/porovnanie.jpg" alt="Pôvodná grafika a remaster vedľa seba" loading="lazy"></a><figcaption>Útok na základňu Nod, záber z porovnávacieho videa: vľavo pôvodná grafika, vpravo nová. Obe polovice kreslí OpenTS v rovnakom rozlíšení. <a href="https://youtu.be/maUVPML71oc">Pozrieť celé video na YouTube</a> (4:11).</figcaption></figure>
 <figure><a href="img/plamene.jpg"><img src="img/plamene.jpg" alt="Plamene pred a po" loading="lazy"></a><figcaption>Plamene pred opravou a po nej (iný okamih tej istej bitky).</figcaption></figure>
 <figure><a href="img/vozidla.jpg"><img src="img/vozidla.jpg" alt="Vozidlá" loading="lazy"></a><figcaption>Prečo vozidlá potrebovali nové modely: vľavo remaster, v strede a vpravo naše jednotky predtým, v rovnakom zväčšení.</figcaption></figure>
 
@@ -85,7 +86,7 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <p>Máme 13 opakovateľných meraní a kontrol. Sledujú plynulosť, rýchlosť hry, filmy, terén aj vzhľad strojov. Ich súpis s návodom je v súbore <code>BENCHMARKY.md</code>. Najdôležitejšie pravidlá:</p><ul>
 <li><b>Priemer nestačí.</b> Hra s priemerom 60 obrazov za sekundu môže stále sekať. Rozhoduje počet obrazov, ktoré prišli neskôr než po 34 tisícinách sekundy. V bitkách 80 jednotiek na svahoch a na snehu nebol ani jeden.</li>
 <li><b>Porovnávať rovnaké s rovnakým:</b> to isté miesto, rozlíšenie aj nastavenie. Merania vo Full HD a v 4K sa nemiešajú.</li>
-<li><b>Tá istá bitka dvakrát.</b> Hra odohrá rovnaký scenár s pôvodnou aj s novou grafikou. Takto vzniklo aj štvorminútové porovnávacie video.</li>
+<li><b>Tá istá bitka dvakrát.</b> Hra odohrá rovnaký scenár s pôvodnou aj s novou grafikou. Takto vzniklo aj štvorminútové <a href="https://youtu.be/maUVPML71oc">porovnávacie video</a>.</li>
 <li><b>Číslo nenahradí oko.</b> Ku každému meraniu patrí pohľad na snímku.</li></ul>
 
 <h2 id="poucenia">5. Čo sme sa naučili</h2>
