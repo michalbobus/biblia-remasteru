@@ -16,7 +16,7 @@ tr{border:1px solid var(--l);border-radius:8px;margin:12px 0;overflow:hidden}td{
 td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;color:var(--s)}}
 @media print{#hore{display:none}}
 </style></head><body>
-<h1 id="zaciatok">Biblia remasteru</h1><p class="pod">Command &amp; Conquer: Tiberian Sun a Firestorm · znalostná príručka a plán · 25. december 2026</p>
+<h1 id="zaciatok">Biblia remasteru</h1><p class="pod">Command &amp; Conquer: Tiberian Sun a Firestorm · znalostná príručka a plán · 26. december 2026</p>
 
 <div class="box"><b>Celé v piatich vetách</b><ul>
 <li>EA svoje obrázky nezväčšila. Štúdio Lemon Sky vymodelovalo každú vec v 3D a vykreslilo z nej nové snímky v rovnakých polohách, aké mal originál.</li>
@@ -74,11 +74,19 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <tr><td data-s="Časť">Výbuchy a oheň</td><td data-s="Stav">Opravené 25. 12.: aj šesť priesvitných vrstiev na sebe.</td><td data-s="Čo ešte chýba">Ojedinelé hranaté bodky v malých plameňoch.</td></tr>
 <tr><td data-s="Časť">Vozidlá a lietadlá</td><td data-s="Stav"><b>Nové.</b> Všetkých 42 má podrobný 3D model, ktorý hra kreslí naživo.</td><td data-s="Čo ešte chýba">Nič naliehavé. Svahy, sneh aj noc sú overené.</td></tr>
 <tr><td data-s="Časť">Pechota</td><td data-s="Stav"><b>Slabá.</b> Postava má v origináli len niekoľko bodov.</td><td data-s="Čo ešte chýba">Skutočný detail. Žiadne zväčšenie ho nevymyslí spoľahlivo.</td></tr>
-<tr><td data-s="Časť">Ponuky, písma, ikony</td><td data-s="Stav">V 4×, po slovensky.</td><td data-s="Čo ešte chýba">Obrazovka výsledkov, výber misie treba overiť v hre.</td></tr>
+<tr><td data-s="Časť">Ponuky, písma, ikony</td><td data-s="Stav">V 4×, po slovensky. Ponuka je od 26. 12. na celú výšku obrazovky ako filmy, takže obraz medzi nimi neskáče.</td><td data-s="Čo ešte chýba">Obrazovka výsledkov. Hru po sieti treba vyskúšať s druhým hráčom.</td></tr>
 <tr><td data-s="Časť">Filmy</td><td data-s="Stav">Hotové, vyčistené a zväčšené. Hra ich prehráva na celú obrazovku aj na radare, s titulkami.</td><td data-s="Čo ešte chýba">Pozrieť všetky pri hraní kampaní a skontrolovať preklad titulkov.</td></tr>
 <tr><td data-s="Časť">Plynulosť</td><td data-s="Stav">59,7 až 59,9 obrazu za sekundu aj v bitke 80 jednotiek.</td><td data-s="Čo ešte chýba">Nič naliehavé.</td></tr></table>
+<figure><a href="img/porovnanie.jpg"><img src="img/porovnanie.jpg" alt="Pôvodná grafika a remaster vedľa seba" loading="lazy"></a><figcaption>Útok na základňu Nod, záber z porovnávacieho videa: vľavo pôvodná grafika, vpravo nová. Obe polovice kreslí OpenTS v rovnakom rozlíšení.</figcaption></figure>
 <figure><a href="img/plamene.jpg"><img src="img/plamene.jpg" alt="Plamene pred a po" loading="lazy"></a><figcaption>Plamene pred opravou a po nej (iný okamih tej istej bitky).</figcaption></figure>
 <figure><a href="img/vozidla.jpg"><img src="img/vozidla.jpg" alt="Vozidlá" loading="lazy"></a><figcaption>Prečo vozidlá potrebovali nové modely: vľavo remaster, v strede a vpravo naše jednotky predtým, v rovnakom zväčšení.</figcaption></figure>
+
+<h3 id="meranie">Ako to meriame</h3>
+<p>Máme 13 opakovateľných meraní a kontrol. Sledujú plynulosť, rýchlosť hry, filmy, terén aj vzhľad strojov. Ich súpis s návodom je v súbore <code>BENCHMARKY.md</code>. Najdôležitejšie pravidlá:</p><ul>
+<li><b>Priemer nestačí.</b> Hra s priemerom 60 obrazov za sekundu môže stále sekať. Rozhoduje počet obrazov, ktoré prišli neskôr než po 34 tisícinách sekundy. V bitkách 80 jednotiek na svahoch a na snehu nebol ani jeden.</li>
+<li><b>Porovnávať rovnaké s rovnakým:</b> to isté miesto, rozlíšenie aj nastavenie. Merania vo Full HD a v 4K sa nemiešajú.</li>
+<li><b>Tá istá bitka dvakrát.</b> Hra odohrá rovnaký scenár s pôvodnou aj s novou grafikou. Takto vzniklo aj štvorminútové porovnávacie video.</li>
+<li><b>Číslo nenahradí oko.</b> Ku každému meraniu patrí pohľad na snímku.</li></ul>
 
 <h2 id="poucenia">5. Čo sme sa naučili</h2>
 <h3>Osvedčilo sa</h3><ul>
@@ -221,6 +229,7 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <tr><td data-s="Vec">Výroba terénu, máp a objektov</td><td data-s="Miesto v priečinku projektu"><code>upscale_textur\nastroje</code></td></tr>
 <tr><td data-s="Vec">Technika remasteru</td><td data-s="Miesto v priečinku projektu"><code>POSTUP_REMASTER.md</code>, <code>upscale_textur\ANALYZA_REMASTER_GRAFIKA.md</code></td></tr>
 <tr><td data-s="Vec">Zmeny v OpenTS</td><td data-s="Miesto v priečinku projektu"><code>qol\opents\ts-hires.patch</code></td></tr>
+<tr><td data-s="Vec">Merania a porovnávacie video</td><td data-s="Miesto v priečinku projektu"><code>BENCHMARKY.md</code>, <code>test\video</code>, <code>ukazky\69_porovnanie_povodna_a_remaster.mp4</code></td></tr>
 <tr><td data-s="Vec">Denník prác</td><td data-s="Miesto v priečinku projektu"><code>DOKUMENTACIA.md</code>, obrázky v <code>ukazky</code></td></tr></table>
 
 <h2 id="zdroje">14. Zdroje</h2><ul>
@@ -233,6 +242,6 @@ td:not(:first-child)::before{content:attr(data-s);display:block;font-size:13px;c
 <li><a href="https://huggingface.co/tencent/Hunyuan3D-2.1">Hunyuan3D 2.1</a></li>
 <li><a href="https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler">SeedVR2</a></li>
 <li><a href="https://forums.cncnet.org/topic/11709-is-it-possible-to-ai-upscale-tiberian-sun-cutscenes">CnCNet: zväčšené filmy Tiberian Sun</a></li>
-<li>Vlastné merania na súboroch nainštalovaného remasteru a Tiberian Sun, 24. a 25. 12. 2026</li></ul>
+<li>Vlastné merania na súboroch nainštalovaného remasteru a Tiberian Sun, 24. až 26. 12. 2026</li></ul>
 <footer><p>EA has not endorsed and does not support this product.</p><p>Fanúšikovský rozbor. Command &amp; Conquer a obrázky z hier patria Electronic Arts. <a href="biblia.pdf">Stiahnuť ako PDF</a></p></footer>
 <a id="hore" href="#zaciatok">Hore ↑</a></body></html>
